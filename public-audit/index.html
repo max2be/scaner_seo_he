@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO-аудит · SEO Inspector</title>
+<link rel="stylesheet" href="./style.css">
+<main>
+<header><b>◉ &nbsp; SEO Inspector</b><a href="./SKILL.md" download>Скачать Skill ↓</a></header>
+<h1>SEO-аудит сайта</h1>
+<p>Сканер читает исходный HTML. Для проверки с JavaScript можно подключить Google PageSpeed.</p>
+<form>
+<label for="mode">Режим проверки</label>
+<select id="mode" aria-describedby="limits"></select>
+<p id="limits"></p>
+<label for="psi">Google PageSpeed Insights</label>
+<select id="psi">
+<option value="off">Без проверки Google</option>
+<option value="mobile">Мобильные устройства</option>
+<option value="desktop">Компьютеры</option>
+<option value="both">Оба устройства</option>
+</select>
+<fieldset hidden id="extra"><legend>Страницы для Google</legend>
+<p>Google получит стартовый URL и указанные ниже пути. На каждое устройство и страницу расходуется один запрос при отсутствии кеша. Дополнительно до 75 секунд на страницу.</p>
+<label for="paths">До двух дополнительных путей, по одному в строке</label>
+<textarea id="paths" rows="2" placeholder="/services/&#10;/about/"></textarea>
+</fieldset><br><label for="url">Домен или адрес страницы</label>
+<div><input id="url" placeholder="example.com" required maxlength="512" inputmode="url" autocomplete="url"><button>Проверить сайт</button></div></form>
+<small>Только разрешённые HTTPS-сайты. Укажите публичную ссылку без параметров и личных данных.</small>
+<p role="status"></p>
+<button id="cancel" hidden>Убрать из очереди</button>
+<section hidden>
+<h2>Результаты проверки</h2>
+<p id="scope"></p>
+<div id="stats"></div><div id="speed"></div>
+<details><summary>Замечания по страницам</summary><ol></ol></details>
+<a id="download" download="seo-audit.json">Полный JSON ↓</a>
+<a id="brief" hidden download="seo-brief.json">Сводка для модели ↓</a>
+<p id="brief-info"></p>
+<h3>Разбор в локальной модели</h3>
+<p>Скачайте <a href="./PROMPT.md" download>промпт</a> и приложите к нему один JSON. Для агента с поддержкой навыков доступен <a href="./SKILL.md" download>Skill</a>. Проверьте текст страниц и адреса перед передачей. Сервис не отправляет данные модели.</p>
+</section>
+</main><script type="module" src="./app.js"></script></html>

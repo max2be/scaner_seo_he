@@ -18,6 +18,7 @@
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "start:web": "node apps/web/dist/main.js",
+    "start:public": "node public-audit/server.mjs",
     "start:worker": "node apps/worker/dist/main.js",
     "smoke": "node scripts/smoke.mjs",
     "discover": "node apps/worker/dist/discover.js",

@@ -1,0 +1,165 @@
+{
+  "format": "seo-audit/1.0",
+  "startUrl": "http://shop.example.com/",
+  "scope": {
+    "maxUrls": 25,
+    "maxDepth": 2,
+    "javascript": false,
+    "indexData": false,
+    "source": "HTML links",
+    "mode": "quick"
+  },
+  "summary": {
+    "schemaVersion": "1.0",
+    "projectId": "demo-shop",
+    "scanId": "04118b0a-4f38-49b5-9328-198a4fee6ad1",
+    "status": "completed",
+    "generatedAt": "2026-12-14T14:11:41.084Z",
+    "durationMs": 257,
+    "total": 8,
+    "findings": 6,
+    "needsReview": 2,
+    "bySeverity": {
+      "P0": 0,
+      "P1": 1,
+      "P2": 6,
+      "INFO": 1
+    },
+    "byRule": {
+      "BUTTON_NAV_SUSPECTED": 1,
+      "PRODUCT_RATING_COUNT_MISSING": 1,
+      "BROKEN_INTERNAL_LINK": 1,
+      "CANONICAL_MISSING": 1,
+      "TITLE_MISSING": 1,
+      "DESCRIPTION_MISSING": 1,
+      "H1_MISSING": 1,
+      "SSR_CONTENT_MISSING": 1
+    },
+    "byConfidence": {
+      "high": 6,
+      "medium": 2,
+      "low": 0
+    },
+    "coverageComplete": true,
+    "discoveryComplete": true,
+    "analysisErrors": 0,
+    "sourceErrors": 0
+  },
+  "analysis": {
+    "schemaVersion": "1.0",
+    "engineVersion": "1.0.0",
+    "urlsAnalyzed": 6,
+    "rulesEvaluated": 94,
+    "findings": 6,
+    "needsReview": 2,
+    "errors": 0,
+    "coverageComplete": true
+  },
+  "discovery": {
+    "schemaVersion": "1.0",
+    "status": "completed",
+    "discoveryComplete": true,
+    "sitemapComplete": true,
+    "backendComplete": true,
+    "snapshotConsistency": "unknown",
+    "discovered": 6,
+    "processed": 6,
+    "fetched": 6,
+    "skippedRobots": 0,
+    "fetchErrors": 0,
+    "sourceErrors": 0,
+    "excluded": 1,
+    "truncated": false,
+    "issueCount": 0
+  },
+  "issues": [
+    {
+      "id": "sha256:5b482d4c20f6be4c2f86256af463f7922fa7a6ed1bc3629fa84b279956d13c67",
+      "rule": "BUTTON_NAV_SUSPECTED",
+      "severity": "P2",
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "url": "http://shop.example.com/",
+      "httpStatus": 200,
+      "expected": "Review navigation semantics with rendered application",
+      "actual": "source_button_navigation_hint_count=1"
+    },
+    {
+      "id": "sha256:cc24af8cdaff21e9355c1939d565ee8e3b1504cf58d90415b401e412da93ce6f",
+      "rule": "PRODUCT_RATING_COUNT_MISSING",
+      "severity": "P1",
+      "verdict": "finding",
+      "confidence": "high",
+      "url": "http://shop.example.com/product",
+      "httpStatus": 200,
+      "expected": "aggregateRating includes ratingCount or reviewCount",
+      "actual": "rating_value=5;count_missing"
+    },
+    {
+      "id": "sha256:eafd9ece2a83b3fd7c591c33297a0b3f6b3f6953acbf48d868162eef0f915874",
+      "rule": "BROKEN_INTERNAL_LINK",
+      "severity": "P2",
+      "verdict": "finding",
+      "confidence": "high",
+      "url": "http://shop.example.com/broken",
+      "httpStatus": 404,
+      "expected": "Discovered internal HTTP link resolves",
+      "actual": "linked_http_status=404"
+    },
+    {
+      "id": "sha256:3667dfaa9c6c1f2736b56b342f665a7424897794ec4563baa465eab76bbc194c",
+      "rule": "CANONICAL_MISSING",
+      "severity": "INFO",
+      "verdict": "finding",
+      "confidence": "high",
+      "url": "http://shop.example.com/shell",
+      "httpStatus": 200,
+      "expected": "Canonical link when required by project",
+      "actual": "canonical_missing"
+    },
+    {
+      "id": "sha256:bf1845611805f1f2d37781465a37de158899b44e2517c199df50b28be1c2abbe",
+      "rule": "TITLE_MISSING",
+      "severity": "P2",
+      "verdict": "finding",
+      "confidence": "high",
+      "url": "http://shop.example.com/shell",
+      "httpStatus": 200,
+      "expected": "Nonempty title on HTML landing page",
+      "actual": "missing_or_empty"
+    },
+    {
+      "id": "sha256:8d6938cadd51337561318fdc5b1adf8176185811c72afc4a521b4c383ba04801",
+      "rule": "DESCRIPTION_MISSING",
+      "severity": "P2",
+      "verdict": "finding",
+      "confidence": "high",
+      "url": "http://shop.example.com/shell",
+      "httpStatus": 200,
+      "expected": "Nonempty meta description",
+      "actual": "missing_or_empty"
+    },
+    {
+      "id": "sha256:a60b49b063d36033c74e3c30bc62005013c881a81b8a68931b9c78c76c386ffc",
+      "rule": "H1_MISSING",
+      "severity": "P2",
+      "verdict": "finding",
+      "confidence": "high",
+      "url": "http://shop.example.com/shell",
+      "httpStatus": 200,
+      "expected": "At least one H1; multiple H1 are permitted",
+      "actual": "missing_or_empty"
+    },
+    {
+      "id": "sha256:b44fd01182b91947a24e6a3322db80c489dd7b56cc09e2b268fb356518d27df2",
+      "rule": "SSR_CONTENT_MISSING",
+      "severity": "P2",
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "url": "http://shop.example.com/shell",
+      "httpStatus": 200,
+      "expected": "Review whether expected content is available in server HTML",
+      "actual": "limited_server_html_content"
+    }
+  ]
+}

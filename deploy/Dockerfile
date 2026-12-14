@@ -23,6 +23,7 @@ COPY --chown=node:node --from=production-dependencies /app/node_modules ./node_m
 COPY --chown=node:node --from=build /app/package.json ./package.json
 COPY --chown=node:node --from=build /app/packages ./packages
 COPY --chown=node:node --from=build /app/apps ./apps
+COPY --chown=node:node public-audit ./public-audit
 COPY --chown=node:node scripts/healthcheck.mjs ./scripts/healthcheck.mjs
 RUN test -x /usr/bin/flock
 RUN mkdir -p /data && chown node:node /data

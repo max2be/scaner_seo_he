@@ -1,5 +1,7 @@
 # Headless SEO Inspector
 
+[Запуск публичного модуля на сервере](START-RU.md)
+
 Universal SEO diagnostic scanner for headless sites. **EPIC-01…09 implemented; EPIC-10 acceptance tooling added: skeleton, safe HTTP, discovery, durable scan lifecycle, SEO rules, file reports, scan comparison, authenticated API, Russian web UI, cron scheduler and deployment/backup tooling.**
 
 ## Specifications
@@ -42,3 +44,5 @@ npm run smoke
 npx playwright install --with-deps chromium
 npm run test:e2e
 ```
+
+[Public SEO audit widget, deployment and AI report format](public-audit/README.md)
